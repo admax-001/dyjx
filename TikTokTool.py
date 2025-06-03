@@ -48,5 +48,12 @@ if __name__ == "__main__":
         choices=[str(i) for i in range(1, len(clis) + 1)],
     )
 
+    # Check if post mode is active and if interval is specified
+    if ("--mode" in sys.argv and sys.argv[sys.argv.index("--mode") + 1] == "post") or \
+       ("-M" in sys.argv and sys.argv[sys.argv.index("-M") + 1] == "post"):
+        if not ("--interval" in sys.argv or "-i" in sys.argv):
+            print("[INFO] No interval specified for post mode. Defaulting to --interval all to download all posts.")
+            sys.argv.extend(['--interval', 'all'])
+
     # 调用相应的 CLI 函数
     clis[int(selected) - 1]()
